@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.14)
+project(module05_compiler_linker CXX)
+set(CMAKE_CXX_STANDARD 11)
+
+add_subdirectory(phase01_pipeline)
+add_subdirectory(phase02_elf_parser)
+add_subdirectory(phase03_linker)
+add_subdirectory(phase04_optimizations)
+add_subdirectory(phase05_lto_pgo)
+add_subdirectory(phase06_debug_info)

@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.14)
+project(phase04_optimizations CXX)
+add_executable(opt_O0 opt_demo.cpp)
+add_executable(opt_O2 opt_demo.cpp)
+add_executable(opt_O3 opt_demo.cpp)
+target_compile_options(opt_O0 PRIVATE -O0 -g)
+target_compile_options(opt_O2 PRIVATE -O2 -g)
+target_compile_options(opt_O3 PRIVATE -O3 -g -march=native)

@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.14)
+project(phase02_calling_convention CXX ASM)
+add_executable(phase02_test test.cpp abi_demo.s)
+target_link_libraries(phase02_test PRIVATE gtest gtest_main)
+add_test(NAME phase02_abi COMMAND phase02_test)

@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.14)
+project(phase04_inline_asm CXX)
+add_executable(phase04_test test.cpp)
+target_link_libraries(phase04_test PRIVATE gtest gtest_main)
+target_compile_options(phase04_test PRIVATE -O2 -mpopcnt -march=native)
+add_test(NAME phase04_inline_asm COMMAND phase04_test)

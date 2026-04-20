@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.14)
+project(phase01_mmap_exec CXX)
+add_executable(phase01_jit_test jit_hello.cpp)
+target_link_libraries(phase01_jit_test PRIVATE gtest gtest_main)
+target_compile_options(phase01_jit_test PRIVATE -O2 -g)
+add_test(NAME phase01_mmap_exec COMMAND phase01_jit_test)

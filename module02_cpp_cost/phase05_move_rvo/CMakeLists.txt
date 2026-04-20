@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.14)
+project(phase05_move_rvo CXX)
+add_executable(phase05_test test.cpp)
+target_link_libraries(phase05_test PRIVATE gtest gtest_main)
+target_compile_options(phase05_test PRIVATE -O2 -g)
+add_test(NAME phase05_move_rvo COMMAND phase05_test)

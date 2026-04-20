@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.14)
+project(phase03_expr_jit CXX)
+add_executable(phase03_jit_test jit.cpp)
+target_link_libraries(phase03_jit_test PRIVATE gtest gtest_main)
+target_compile_options(phase03_jit_test PRIVATE -O2 -g)
+add_test(NAME phase03_expr_jit COMMAND phase03_jit_test)

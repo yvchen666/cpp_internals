@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.14)
+project(phase04_reg_alloc CXX)
+add_executable(phase04_reg_test test.cpp)
+target_link_libraries(phase04_reg_test PRIVATE gtest gtest_main)
+target_compile_options(phase04_reg_test PRIVATE -O2 -g)
+add_test(NAME phase04_reg_alloc COMMAND phase04_reg_test)

@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.14)
+project(phase02_elf_parser CXX)
+set(CMAKE_CXX_STANDARD 11)
+add_executable(elf_parser elf_parser.cpp)
+target_compile_options(elf_parser PRIVATE -O2 -g)

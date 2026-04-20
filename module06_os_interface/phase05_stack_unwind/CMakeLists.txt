@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.14)
+project(phase05_stack_unwind CXX)
+
+find_library(UNWIND_LIB unwind)
+if(UNWIND_LIB)
+    add_executable(backtrace_demo backtrace.cpp)
+    target_compile_options(backtrace_demo PRIVATE -O0 -g -rdynamic)
+    target_link_libraries(backtrace_demo PRIVATE ${UNWIND_LIB})
+    message(STATUS "libunwind found: ${UNWIND_LIB}")
+else()
+    message(STATUS "libunwind not found - skipping phase05_stack_unwind")
+    message(STATUS "Install with: sudo apt install libunwind-dev")
+endif()

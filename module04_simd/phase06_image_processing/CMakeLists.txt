@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.14)
+project(phase06_image_processing CXX)
+add_executable(phase06_img_test image.cpp)
+target_link_libraries(phase06_img_test PRIVATE gtest gtest_main)
+target_compile_options(phase06_img_test PRIVATE -O3 -march=native -msse2)
+add_test(NAME phase06_image COMMAND phase06_img_test)

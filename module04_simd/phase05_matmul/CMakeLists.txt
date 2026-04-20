@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.14)
+project(phase05_matmul CXX)
+add_executable(phase05_matmul_bench bench.cpp)
+target_link_libraries(phase05_matmul_bench PRIVATE gtest gtest_main)
+target_compile_options(phase05_matmul_bench PRIVATE -O3 -march=native -mavx2 -mfma)
+add_test(NAME phase05_matmul COMMAND phase05_matmul_bench)

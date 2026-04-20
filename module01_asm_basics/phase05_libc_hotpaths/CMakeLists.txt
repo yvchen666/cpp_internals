@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.14)
+project(phase05_libc_hotpaths CXX ASM)
+add_executable(phase05_test bench.cpp mylibc.s)
+target_link_libraries(phase05_test PRIVATE gtest gtest_main)
+target_compile_options(phase05_test PRIVATE -O2)
+add_test(NAME phase05_libc COMMAND phase05_test)

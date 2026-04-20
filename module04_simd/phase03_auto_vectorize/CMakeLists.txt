@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.14)
+project(phase03_auto_vectorize CXX)
+add_executable(phase03_vec_test auto_vec.cpp)
+target_compile_options(phase03_vec_test PRIVATE -O3 -march=native -fopt-info-vec)
+add_test(NAME phase03_auto_vectorize COMMAND phase03_vec_test)

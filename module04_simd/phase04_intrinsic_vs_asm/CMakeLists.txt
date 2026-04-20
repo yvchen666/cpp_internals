@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.14)
+project(phase04_intrinsic_vs_asm CXX)
+add_executable(phase04_dot_bench dot_product.cpp)
+target_link_libraries(phase04_dot_bench PRIVATE gtest gtest_main)
+target_compile_options(phase04_dot_bench PRIVATE -O3 -march=native -mavx2 -mfma)
+add_test(NAME phase04_intrinsic COMMAND phase04_dot_bench)

@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.14)
+project(phase04_false_sharing CXX)
+add_executable(false_sharing_bench false_sharing.cpp)
+target_compile_options(false_sharing_bench PRIVATE -O2 -march=native)
+target_link_libraries(false_sharing_bench PRIVATE pthread)

@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.14)
+project(phase02_mmap_allocator CXX)
+add_executable(phase02_test test.cpp)
+target_link_libraries(phase02_test PRIVATE gtest gtest_main)
+target_compile_options(phase02_test PRIVATE -O2 -g)
+add_test(NAME phase02_mmap_alloc COMMAND phase02_test)

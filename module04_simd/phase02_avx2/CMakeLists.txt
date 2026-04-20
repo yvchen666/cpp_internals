@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.14)
+project(phase02_avx2 CXX)
+add_executable(phase02_avx2_test test.cpp)
+target_link_libraries(phase02_avx2_test PRIVATE gtest gtest_main)
+target_compile_options(phase02_avx2_test PRIVATE -O3 -march=native -mavx2 -mfma)
+add_test(NAME phase02_avx2 COMMAND phase02_avx2_test)

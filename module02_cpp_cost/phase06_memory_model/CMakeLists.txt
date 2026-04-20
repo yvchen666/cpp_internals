@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.14)
+project(phase06_memory_model CXX)
+add_executable(phase06_test test.cpp)
+target_link_libraries(phase06_test PRIVATE gtest gtest_main pthread)
+target_compile_options(phase06_test PRIVATE -O2 -g)
+add_test(NAME phase06_memory_model COMMAND phase06_test)

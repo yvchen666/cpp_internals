@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.14)
+project(phase01_value_ref_ptr CXX)
+add_executable(phase01_test test.cpp)
+target_link_libraries(phase01_test PRIVATE gtest gtest_main)
+target_compile_options(phase01_test PRIVATE -O2 -g)
+add_test(NAME phase01_value_ref_ptr COMMAND phase01_test)
