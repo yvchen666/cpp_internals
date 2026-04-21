@@ -25,7 +25,7 @@ TEST(AsmBasics, ArithmeticDemo) {
     EXPECT_EQ(arithmetic_demo(0), -1);   // 0 + 0 - 1 = -1
     EXPECT_EQ(arithmetic_demo(1), 2);    // 1 + 2 - 1 = 2
     EXPECT_EQ(arithmetic_demo(3), 14);   // 9 + 6 - 1 = 14
-    EXPECT_EQ(arithmetic_demo(-2), 7);   // 4 + (-4) - 1 = -1 ... wait: (-2)*(-2)=4, 4+(-4)-1=-1
+    EXPECT_EQ(arithmetic_demo(-2), -1);   // 4 + (-4) - 1 = -1 ... wait: (-2)*(-2)=4, 4+(-4)-1=-1
 }
 
 TEST(AsmBasics, LoopSum) {

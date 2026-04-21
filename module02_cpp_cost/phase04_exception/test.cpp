@@ -12,8 +12,8 @@ using ns = std::chrono::duration<double, std::nano>;
 // 不抛异常的普通路径 vs 错误码
 __attribute__((noinline))
 int divide_errcode(int a, int b, int* err) {
-    if (b == 0) { *err = -1; return 0; }
-    *err = 0;
+    if (b == 0) { if (err) *err = -1; return 0; }
+    if (err) *err = 0;
     return a / b;
 }
 

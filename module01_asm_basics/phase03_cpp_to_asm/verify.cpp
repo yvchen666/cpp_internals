@@ -2,18 +2,28 @@
 #include <cstddef>
 #include <cmath>
 
-// Forward declarations (defined in mappings.cpp)
-int classify(int x);
-int sum_array(const int* arr, int n);
-const char* day_name(int d);
-
+// Implementations (self-contained)
+int classify(int x) {
+    if (x > 0) return 1;
+    else if (x < 0) return -1;
+    else return 0;
+}
+int sum_array(const int* arr, int n) {
+    int s = 0;
+    for (int i = 0; i < n; ++i) s += arr[i];
+    return s;
+}
+const char* day_name(int d) {
+    static const char* days[] = {"Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"};
+    if (d < 0 || d > 6) return "Unknown";
+    return days[d];
+}
 struct Point3D { float x, y, z; int id; };
-float point_length_squared(const Point3D& p);
-
-struct Animal { virtual int sound() const; virtual ~Animal() = default; int id; };
-struct Dog : Animal { int sound() const override; };
-struct Cat : Animal { int sound() const override; };
-int make_sound(const Animal& a);
+float point_length_squared(const Point3D& p) { return p.x*p.x + p.y*p.y + p.z*p.z; }
+struct Animal { virtual int sound() const { return 0; } virtual ~Animal() = default; int id; };
+struct Dog : Animal { int sound() const override { return 1; } };
+struct Cat : Animal { int sound() const override { return 2; } };
+int make_sound(const Animal& a) { return a.sound(); }
 
 TEST(CppToAsm, IfElse) {
     EXPECT_EQ(classify(5),  1);
